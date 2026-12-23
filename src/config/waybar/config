@@ -20,10 +20,9 @@
 	"pulseaudio",
 	<?php if (gethostname() === "felis"): ?>
 	"battery",
-	<?php elseif (gethostname() === "leopardus"): ?>
+	<?php endif ?>
 	"upower#headset",
 	"upower#mouse",
-	<?php endif ?>
 	"custom/cert-vpn",
 	"custom/meeting",
 	"custom/dnd-element",
@@ -109,11 +108,20 @@
     // changed outright when its battery went from a userspace daemon to a
     // kernel driver.
     //
+    // The model strings differ per host: via the dongle (leopardus) the mouse
+    // reports "Logitech MX Ergo" and the headset its product name, via
+    // bluetooth (felis) the mouse reports "MX Ergo" and the headset its
+    // bluez alias. Matching is exact, hence the conditionals.
+    //
     // show-icon is off for both: it draws an icon-theme image that does not
     // match the flat glyphs the rest of the bar uses. Without min-length the
     // label gets ellipsized to "..." on a full bar.
     "upower#headset": {
+	<?php if (gethostname() === "felis"): ?>
+        "model": "Mateusz's headset",
+	<?php else: ?>
         "model": "Jabra Evolve3 75",
+	<?php endif ?>
         "format": "{percentage} ",
         "format-alt": "{percentage} {time} ",
         "show-icon": false,
@@ -125,7 +133,11 @@
     // so this percentage steps between a few fixed values instead of counting
     // down; upower itself flags it "should be ignored".
     "upower#mouse": {
+	<?php if (gethostname() === "felis"): ?>
+        "model": "MX Ergo",
+	<?php else: ?>
         "model": "Logitech MX Ergo",
+	<?php endif ?>
         "format": "{percentage} ",
         "format-alt": "{percentage} {time} ",
         "show-icon": false,

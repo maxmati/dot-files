@@ -27,3 +27,5 @@ excludesfile = ~/.gitignore_global
 	insteadOf = https://github.com/certifaction
 [url "git@github.com:eprescription-ch"]
 	insteadOf = https://github.com/eprescription-ch
+[credential]
+        helper = store

@@ -13,6 +13,11 @@
  * Aliasing "FontAwesome" in fontconfig instead does not work: it makes Font
  * Awesome the primary text font, which drops colons and slashes from labels.
  *
+ * The Solid face must come before Arial: on hosts with ms corefonts installed
+ * (felis) Arial's charset also claims U+F025, the upower headset icon, and
+ * renders it blank. Roboto stays first so every label glyph still resolves
+ * there before Font Awesome is consulted.
+ *
  * Still broken, and not fixable by font settings: the thermometer and ethernet
  * glyphs in the temperature and network modules (U+F76B, U+F769, U+F796) are
  * Font Awesome 5 Pro codepoints, present in none of the installed fonts.
@@ -20,7 +25,7 @@
 @import url("/etc/xdg/waybar/style.css");
 
 * {
-    font-family: Roboto, Helvetica, Arial, "Font Awesome 6 Free Solid", sans-serif;
+    font-family: Roboto, "Font Awesome 6 Free Solid", Helvetica, Arial, sans-serif;
 }
 
 /*
