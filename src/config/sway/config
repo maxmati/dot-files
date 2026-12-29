@@ -106,8 +106,6 @@ set $ws110 "10:10"
 set $ws111 "11:11"
 set $ws112 "12:12:www"
 
-<?php if (gethostname() === "leopardus"): ?>
-
 set $ws21 "11:I"
 set $ws22 "12:II"
 set $ws23 "13:III"
@@ -119,6 +117,7 @@ set $ws28 "18:VIII"
 set $ws29 "19:IX"
 set $ws210 "20:X"
 
+<?php if (gethostname() === "leopardus"): ?>
 set $main DP-1
 set $alt HDMI-A-1
 set $alt2 DP-2
@@ -147,8 +146,37 @@ workspace $ws27 output $main
 workspace $ws28 output $main
 workspace $ws29 output $main
 workspace $ws210 output $main
+<?php elseif (gethostname() === "felis"): ?>
+# Laptop panel: numbered workspaces. External screen, whichever port it is
+# on: the F-key workspaces; without one they open on the panel.
+set $main eDP-1
+set $ext DP-1 DP-2 DP-3 DP-4 DP-5 DP-6 DP-7 DP-8 eDP-1
 
+workspace $ws10 output $main
+workspace $ws11 output $main
+workspace $ws12 output $main
+workspace $ws13 output $main
+workspace $ws14 output $main
+workspace $ws15 output $main
+workspace $ws16 output $main
+workspace $ws17 output $main
+workspace $ws18 output $main
+workspace $ws19 output $main
+workspace $ws110 output $main
+workspace $ws111 output $main
+workspace $ws112 output $main
 
+workspace $ws21 output $ext
+workspace $ws22 output $ext
+workspace $ws23 output $ext
+workspace $ws24 output $ext
+workspace $ws25 output $ext
+workspace $ws26 output $ext
+workspace $ws27 output $ext
+workspace $ws28 output $ext
+workspace $ws29 output $ext
+workspace $ws210 output $ext
+<?php endif ?>
 
 bindsym $mod+F1 workspace $ws21
 bindsym $mod+F2 workspace $ws22
@@ -171,9 +199,6 @@ bindsym $mod+Shift+F7 move container to workspace $ws27
 bindsym $mod+Shift+F8 move container to workspace $ws28
 bindsym $mod+Shift+F9 move container to workspace $ws29
 bindsym $mod+Shift+F10 move container to workspace $ws210
-
-
-<?php endif ?>
 
 bindsym $mod+minus workspace $ws111
 bindsym $mod+equal workspace $ws112
@@ -302,6 +327,9 @@ bindsym XF86AudioMute exec "pactl set-sink-mute $sink toggle; killall -USR1 i3st
 
 <?php if (gethostname() === "felis"): ?>
 output eDP-1 scale 1
+# The portable Acer stands above the panel, centred on it.
+output eDP-1 pos 0 1080
+output "Acer Technologies PM161Q B1 9628013CA3X00" pos 168 0
 <?php endif ?>
 <?php if (gethostname() === "leopardus"): ?>
 
